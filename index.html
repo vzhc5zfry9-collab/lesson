@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الأفعال الصحيحة والمعتلة – نسخة محسّنة</title>
+<style>
+body{
+    font-family: Tahoma, sans-serif;
+    background:#eef1f5;
+    margin:0; padding:0;
+    text-align:center;
+}
+.header{
+    background:#4a90e2;
+    color:#fff;
+    padding:25px;
+    font-size:30px;
+    font-weight:bold;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+.section{
+    background:#fff;
+    width:85%;
+    margin:25px auto;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    text-align:right;
+    font-size:20px;
+    display:none;
+}
+button{
+    padding:12px 22px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#4a90e2;
+    color:white;
+    margin-top:15px;
+}
+button:hover{
+    background:#357ac8;
+}
+.quiz-option{
+    background:#f3f4f6;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    cursor:pointer;
+}
+.quiz-option:hover{
+    background:#e5e7eb;
+}
+#result{
+    font-size:22px;
+    margin-top:15px;
+    font-weight:bold;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">الأفعال الصحيحة والمعتلة – ملف تفاعلي محسّن</div>
+
+<div class="section" id="definition" style="display:block;">
+    <h2>تعريف الأفعال الصحيحة</h2>
+    <p>هي الأفعال التي تخلو من حروف العلة. مثل: كتب – لعب – ذهب.</p>
+
+    <h2>تعريف الأفعال المعتلة</h2>
+    <p>هي الأفعال التي يكون أحد حروفها الأصلية حرف علة. مثل: قال – وجد – سعى.</p>
+
+    <button onclick="show('types')">عرض الأنواع</button>
+</div>
+
+<div class="section" id="types">
+    <h2>أنواع الفعل الصحيح</h2>
+    <p>
+        ✔ السالم – مثل: كتب<br>
+        ✔ المهموز – مثل: أخذ<br>
+        ✔ المضعّف – مثل: شدّ
+    </p>
+
+    <h2>أنواع الفعل المعتل</h2>
+    <p>
+        ✔ مثال – مثل: وجد<br>
+        ✔ أجوف – مثل: قال<br>
+        ✔ ناقص – مثل: سعى<br>
+        ✔ لفيف – مثل: وقى
+    </p>
+
+    <button onclick="show('quiz')">الانتقال للاختبار</button>
+    <button onclick="show('definition')">رجوع</button>
+</div>
+
+<div class="section" id="quiz">
+    <h2>اختبار – اختر الإجابة الصحيحة</h2>
+
+    <p>كلمة "قال" فعل:</p>
+    <div class="quiz-option" onclick="checkOption(this,1)">معتل أجوف</div>
+    <div class="quiz-option" onclick="checkOption(this,0)">صحيح سالم</div>
+
+    <p>كلمة "كتب" فعل:</p>
+    <div class="quiz-option" onclick="checkOption(this,1)">صحيح سالم</div>
+    <div class="quiz-option" onclick="checkOption(this,0)">معتل مثال</div>
+
+    <p>كلمة "وجد" فعل:</p>
+    <div class="quiz-option" onclick="checkOption(this,1)">معتل مثال</div>
+    <div class="quiz-option" onclick="checkOption(this,0)">مضعّف</div>
+
+    <div id="result"></div>
+
+    <button onclick="show('types')">رجوع</button>
+</div>
+
+<script>
+let score = 0;
+let answered = 0;
+
+function show(id){
+    document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+}
+
+function checkOption(element, correct){
+    answered++;
+    if(correct){
+        score++;
+        element.style.background = '#c7f9cc';
+    } else {
+        element.style.background = '#f8d7da';
+    }
+    element.style.pointerEvents = "none";
+
+    if(answered === 6){
+        document.getElementById("result").innerHTML =
+            "نتيجتك: " + score + " / 3";
+    }
+}
+</script>
+
+</body>
+</html>
